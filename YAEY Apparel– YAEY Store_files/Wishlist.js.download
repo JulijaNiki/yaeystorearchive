@@ -1,0 +1,37 @@
+var _____WB$wombat$assign$function_____ = function(name) {return (self._wb_wombat && self._wb_wombat.local_init && self._wb_wombat.local_init(name)) || self[name]; };
+if (!self.__WB_pmw) { self.__WB_pmw = function(obj) { this.__WB_source = obj; return this; } }
+{
+  let window = _____WB$wombat$assign$function_____("window");
+  let self = _____WB$wombat$assign$function_____("self");
+  let document = _____WB$wombat$assign$function_____("document");
+  let location = _____WB$wombat$assign$function_____("location");
+  let top = _____WB$wombat$assign$function_____("top");
+  let parent = _____WB$wombat$assign$function_____("parent");
+  let frames = _____WB$wombat$assign$function_____("frames");
+  let opener = _____WB$wombat$assign$function_____("opener");
+
+var LOCAL_STORAGE_WISHLIST_KEY="shopify-wishlist",LOCAL_STORAGE_DELIMITER=",",BUTTON_ACTIVE_CLASS="active",selectors={button:"[button-wishlist]",grid:"[grid-wishlist]"};document.addEventListener("DOMContentLoaded",function(){var buttons=document.querySelectorAll(selectors.button)||[];buttons.length&&setupButtons(buttons);var grid=document.querySelector(selectors.grid)||!1;grid&&setupGrid(grid)});var setupGrid=function(grid){var wishlist=getWishlist(),wihslitExistBtn=document.querySelector(".wishlist-page");wishlist.length>0&&(wihslitExistBtn.classList="wishlist_exists");var requests=wishlist.map(function(handle){var productTileTemplateUrl="/products/"+handle+"?view=card";return fetch(productTileTemplateUrl).then(function(res){return res.text()})});Promise.all(requests).then(function(responses){var wishlistProductCards=responses.join("");grid.innerHTML=wishlistProductCards;var buttons=grid.querySelectorAll(selectors.button)||[];buttons.length&&setupButtons(buttons)})},setupButtons=function(buttons){buttons.forEach(function(button){var productHandle=button.dataset.productHandle||!1;if(!productHandle)return console.error("[Wishlist] Missing `data-product-handle` attribute. Failed to update the wishlist.");wishlistContains(productHandle)&&button.classList.add(BUTTON_ACTIVE_CLASS),button.addEventListener("click",function(){updateWishlist(productHandle),button.classList.toggle(BUTTON_ACTIVE_CLASS)})})},getWishlist=function(){var wishlist=localStorage.getItem(LOCAL_STORAGE_WISHLIST_KEY)||!1;return wishlist?wishlist.split(LOCAL_STORAGE_DELIMITER):[]},setWishlist=function(array){var wishlist=array.join(LOCAL_STORAGE_DELIMITER);return array.length?localStorage.setItem(LOCAL_STORAGE_WISHLIST_KEY,wishlist):localStorage.removeItem(LOCAL_STORAGE_WISHLIST_KEY),wishlist},updateWishlist=function(handle){var wishlist=getWishlist(),indexInWishlist=wishlist.indexOf(handle);return indexInWishlist===-1?wishlist.push(handle):wishlist.splice(indexInWishlist,1),setWishlist(wishlist)},wishlistContains=function(handle){var wishlist=getWishlist();return wishlist.indexOf(handle)!==-1},resetWishlist=function(){return setWishlist([])};$(".action-wishlist").on("click",function(){$(this).addClass("loading-wishlist adding-wishlist"),setTimeout(function(){$(".action-wishlist").removeClass("loading-wishlist")},1e3),setTimeout(function(){$(".adding-wishlist").removeClass("adding-wishlist")},2e3)});
+//# sourceMappingURL=/cdn/shop/t/3/assets/Wishlist.js.map?v=58623191659563579861678271838
+
+
+}
+/*
+     FILE ARCHIVED ON 10:05:59 Aug 28, 2024 AND RETRIEVED FROM THE
+     INTERNET ARCHIVE ON 08:38:45 Aug 29, 2025.
+     JAVASCRIPT APPENDED BY WAYBACK MACHINE, COPYRIGHT INTERNET ARCHIVE.
+
+     ALL OTHER CONTENT MAY ALSO BE PROTECTED BY COPYRIGHT (17 U.S.C.
+     SECTION 108(a)(3)).
+*/
+/*
+playback timings (ms):
+  captures_list: 0.735
+  exclusion.robots: 0.035
+  exclusion.robots.policy: 0.016
+  esindex: 0.017
+  cdx.remote: 7.846
+  LoadShardBlock: 33.726 (3)
+  PetaboxLoader3.datanode: 46.93 (4)
+  load_resource: 147.223
+  PetaboxLoader3.resolve: 113.875
+*/
